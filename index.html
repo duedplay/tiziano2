@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ayudemos a Yosman Guzmán</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', sans-serif;
+            background: #0c0c0c;
+            color: #f2f2f2;
+            overflow-x: hidden;
+        }
+
+        .fade {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: fadeIn 1.2s ease forwards;
+        }
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            padding: 20px;
+        }
+
+        .galeria-inicio {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 25px;
+            margin-top: 40px;
+        }
+
+        .galeria-inicio img {
+            width: 100%;
+            border-radius: 14px;
+            object-fit: cover;
+            display: block;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 10px;
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin: 0;
+            font-weight: 600;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            opacity: 0.85;
+        }
+
+        .card {
+            background: #111;
+            padding: 24px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #1c1c1c;
+            box-shadow: 0 0 20px rgba(255,255,255,0.03);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 22px;
+            margin-top: 12px;
+            background: #1e88e5;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.15s ease;
+        }
+        .btn:hover { background: #1677c9; }
+
+        .progress-section {
+            margin: 30px 0;
+            padding: 18px;
+            background: #151515;
+            border-radius: 14px;
+            border: 1px solid #222;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 14px;
+            border-radius: 10px;
+            background: #333;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg,#1e88e5,#4fc3f7);
+            transition: width 0.8s ease;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 480px) {
+            header h1 { font-size: 1.6rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="galeria-inicio fade" aria-hidden="false">
+        <img src="img/img1.jpg" alt="Yosman 1">
+        <img src="img/img2.jpg" alt="Yosman 2">
+        <img src="img/img3.jpg" alt="Yosman 3">
+        <img src="img/img4.jpg" alt="Yosman 4">
+    </div>
+
+    <header class="fade">
+        <h1>Ayudemos a Yosman Guzmán</h1>
+        <p>Campaña solidaria para apoyar su recuperación</p>
+    </header>
+
+    <div class="container fade">
+
+        <div class="progress-section" role="region" aria-label="Progreso de donaciones">
+            <div class="progress-text">
+                <span id="progress-percent">Progreso: 0%</span>
+                <span id="progress-goal">Meta: $500 USD</span>
+            </div>
+            <div class="progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>¿Qué pasó?</h2>
+            <p>Yosman Guzmán tuvo un accidente de tránsito donde sufrió una fractura grave en el fémur izquierdo hace más de dos semanas. Aún no ha sido operado por falta de donantes de sangre y recursos para equipos y atención. Cualquier ayuda es bienvenida. Muchas gracias por colaborar.</p>
+        </div>
+
+        <div class="card">
+            <h2>Destino de los fondos</h2>
+            <p>Todo lo recaudado será destinado a tratamientos, medicación y rehabilitación.</p>
+        </div>
+
+        <div class="card">
+            <h2>Cómo colaborar</h2>
+            <p>Donaciones mediante: Carmen Elena Díaz c.i 13916945 — Banco de Venezuela — cuenta corriente 0102-0617-1500-0016-1253. Teléfono: 0416-201-1854.</p>
+            <a class="btn" href="#" id="donate-btn">Donar ahora</a>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>Gracias por tu apoyo ❤️</p>
+    </footer>
+
+    <script>
+        // Actualiza progreso (establecer valores reales aquí)
+        (function(){
+            const current = 140; // monto recaudado actualmente
+            const goal = 500;    // meta
+            const percent = Math.min(100, Math.round((current / goal) * 100));
+            const fill = document.getElementById('progress-fill');
+            const percentText = document.getElementById('progress-percent');
+            const goalText = document.getElementById('progress-goal');
+
+            percentText.textContent = 'Progreso: ' + percent + '%';
+            goalText.textContent = 'Meta: $' + goal + ' USD';
+            fill.style.width = percent + '%';
+            // accesibilidad
+            const bar = document.querySelector('.progress-bar');
+            bar.setAttribute('aria-valuenow', String(percent));
+        })();
+    </script>
+
+</body>
+</html>
